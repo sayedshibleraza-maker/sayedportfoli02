@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayed Shible Raza - 3D Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="circuit-lines"></div>
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+    
+    <div class="universe">
+        <div class="particles" id="particles"></div>
+        
+        <div class="hero-section">
+            <div class="name-plate">
+                <h1>Sayed Shible Raza</h1>
+            </div>
+        </div>
+
+        <div class="screens-container">
+            <!-- About Me Screen -->
+            <div class="screen screen-1" data-rotation="0">
+                <div class="screen-content">
+                    <h2><a href="about.html" class="screen-link">About Me</a></h2>
+                </div>
+                <div class="screen-base"></div>
+            </div>
+
+            <!-- Education Screen -->
+            <div class="screen screen-2" data-rotation="72">
+                <div class="screen-content">
+                    <h2><a href="education.html" class="screen-link">Education</a></h2>
+                </div>
+                <div class="screen-base"></div>
+            </div>
+
+            <!-- Technical Skills Screen -->
+            <div class="screen screen-3" data-rotation="144">
+                <div class="screen-content">
+                    <h2><a href="skills.html" class="screen-link">Technical Skills</a></h2>
+                </div>
+                <div class="screen-base"></div>
+            </div>
+
+            <!-- Projects Screen -->
+            <div class="screen screen-4" data-rotation="216">
+                <div class="screen-content">
+                    <h2><a href="projects.html" class="screen-link">Projects</a></h2>
+                </div>
+                <div class="screen-base"></div>
+            </div>
+
+            <!-- Contact Screen -->
+            <div class="screen screen-5" data-rotation="288">
+                <div class="screen-content">
+                    <h2><a href="contact.html" class="screen-link">Contact</a></h2>
+                </div>
+                <div class="screen-base"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="rotate-left">←</button>
+            <button id="rotate-right">→</button>
+            <button id="auto-rotate">Auto Rotate</button>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-toggle" id="chatbot-toggle">
+            <span>💬</span>
+        </div>
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <span>Jarvis - AI Assistant</span>
+                <button id="chatbot-close">×</button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot-message">
+                    Hello! I'm Jarvis, Sayed's AI assistant. Ask me anything about Sayed's skills, education, projects, or anything else!
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input" placeholder="Type your message...">
+                <button id="chatbot-send">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

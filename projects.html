@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Sayed Shible Raza</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: radial-gradient(ellipse at center, #0a0a0a 0%, #000 100%);
+        }
+        
+        .content-card {
+            max-width: 1000px;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(255, 0, 64, 0.1), rgba(255, 255, 255, 0.05));
+            border: 2px solid rgba(255, 0, 64, 0.6);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 50px rgba(255, 0, 64, 0.3);
+        }
+        
+        .back-button {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, rgba(255, 0, 64, 0.8), rgba(255, 0, 64, 0.4));
+            border: 2px solid rgba(255, 0, 64, 0.6);
+            color: #fff;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: linear-gradient(135deg, rgba(255, 0, 64, 1), rgba(255, 0, 64, 0.6));
+            box-shadow: 0 0 20px rgba(255, 0, 64, 0.8);
+            transform: translateY(-2px);
+        }
+        
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            text-align: center;
+            background: linear-gradient(45deg, #ff0040, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 0, 64, 0.5);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .project-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 0, 64, 0.4);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 0, 64, 0.3);
+            border-color: rgba(255, 0, 64, 0.6);
+        }
+        
+        .project-status {
+            display: inline-block;
+            padding: 5px 10px;
+            background: rgba(255, 0, 64, 0.2);
+            border: 1px solid rgba(255, 0, 64, 0.4);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #ff0040;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        
+        .project-title {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .project-description {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .tech-tag {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 0, 64, 0.3);
+            color: #ccc;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+        
+        .coming-soon {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .coming-soon h2 {
+            color: #ff0040;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .coming-soon p {
+            color: #ccc;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .add-project-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, rgba(255, 0, 64, 0.8), rgba(255, 0, 64, 0.4));
+            border: 2px solid rgba(255, 0, 64, 0.6);
+            color: #fff;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        
+        .add-project-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 0, 64, 1), rgba(255, 0, 64, 0.6));
+            box-shadow: 0 0 20px rgba(255, 0, 64, 0.8);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="circuit-lines"></div>
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+    
+    <div class="particles" id="particles"></div>
+    
+    <a href="index.html" class="back-button">← Back</a>
+    
+    <div class="page-container">
+        <div class="content-card">
+            <h1 class="page-title">Projects</h1>
+            
+            <div class="coming-soon">
+                <h2>🚀 Coming Soon</h2>
+                <p>Exciting projects are currently in development. I'm working on innovative solutions that showcase my technical skills and creativity.</p>
+                <p>This section will be updated soon with my latest projects including:</p>
+                
+                <div style="text-align: left; max-width: 600px; margin: 30px auto; color: #ccc;">
+                    <div style="margin: 15px 0;">📱 Mobile Applications</div>
+                    <div style="margin: 15px 0;">🌐 Web Development Projects</div>
+                    <div style="margin: 15px 0;">🤖 Machine Learning Models</div>
+                    <div style="margin: 15px 0;">🎮 Game Development</div>
+                    <div style="margin: 15px 0;">🔧 System Tools & Utilities</div>
+                </div>
+                
+                <a href="#" class="add-project-btn">Stay Tuned</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create particles effect
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.cssText = `
+                    position: absolute;
+                    width: ${Math.random() * 3 + 1}px;
+                    height: ${Math.random() * 3 + 1}px;
+                    background: gold;
+                    border-radius: 50%;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    opacity: ${Math.random() * 0.8 + 0.2};
+                    box-shadow: 0 0 10px gold;
+                    animation: float ${8 + Math.random() * 4}s infinite linear;
+                `;
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Add floating animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0%, 100% { transform: translateY(0px) translateX(0px); }
+                25% { transform: translateY(-20px) translateX(10px); }
+                50% { transform: translateY(10px) translateX(-10px); }
+                75% { transform: translateY(-10px) translateX(20px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        createParticles();
+    </script>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-toggle" id="chatbot-toggle">
+            <span>💬</span>
+        </div>
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <span>Jarvis - AI Assistant</span>
+                <button id="chatbot-close">×</button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot-message">
+                    Hello! I'm Jarvis, Sayed's AI assistant. Ask me anything about Sayed's skills, education, projects, or anything else!
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input" placeholder="Type your message...">
+                <button id="chatbot-send">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
